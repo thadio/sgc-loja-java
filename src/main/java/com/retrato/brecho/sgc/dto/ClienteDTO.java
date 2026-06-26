@@ -24,7 +24,7 @@ public class ClienteDTO {
     @Email(message = "Email invalido")
     private String email;
 
-    @Pattern(regexp = "\\(?\\d{2}\\)?\\s?\\d{4,5}-\\d{4}", message = "Telefone invalido")
+    @Pattern(regexp = "^$|\\(?\\d{2}\\)?\\s?\\d{4,5}-\\d{4}", message = "Telefone invalido")
     private String telefone;
 
     private String endereco;

@@ -18,6 +18,8 @@ JPA/Hibernate, MySQL e interface Swing.
 | Persistencia         | Spring Data JPA / Hibernate         |
 | Banco de Dados       | MySQL 8+                            |
 | Interface            | Swing (desktop)                     |
+| API                  | Spring MVC / REST                   |
+| Documentacao API     | OpenAPI + Swagger UI                |
 | Graficos             | JFreeChart                          |
 | Criptografia         | BCrypt (Spring Security Crypto)     |
 | Build                | Maven                               |
@@ -61,6 +63,18 @@ A tela de login sera aberta. Use:
 - `admin` / `admin123` (perfil ADMIN)
 - `vendedor` / `venda123` (perfil VENDEDOR)
 
+Ao mesmo tempo, a API REST tambem ficara disponivel em:
+- Status: `http://localhost:8080/api/status`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+
+Mais exemplos de uso estao em `docs/api-rest.md`.
+
+Para testar somente a API, sem abrir a janela Swing:
+```bash
+mvn spring-boot:run -Dspring-boot.run.arguments=--sgc.swing.enabled=false
+```
+
 ## 3. Estrutura do projeto
 
 ```
@@ -77,6 +91,7 @@ sgc-retrato-brecho/
 |   |-- manual-usuario.md
 |-- src/main/java/com/retrato/brecho/sgc/
 |   |-- AplicacaoPrincipal.java
+|   |-- api/                 (Controllers REST + tratamento de erros HTTP)
 |   |-- configuracao/        (InicializadorDados)
 |   |-- controlador/         (Controladores - fachada para a UI)
 |   |-- aplicacao/           (Servicos / Regras de negocio)
@@ -99,17 +114,25 @@ sgc-retrato-brecho/
 ## 4. Arquitetura em Camadas
 
 ```
-   [UI Swing] ----> [Controller] ----> [Application/Service] ----> [Repository] ----> [MySQL]
-                       ^                       |
-                       |                       v
-                       +-----[ DTO / Domain ]---+
+   [UI Swing] -------+
+                     |
+                     v
+              [Controller] ----> [Application/Service] ----> [Repository] ----> [MySQL]
+                     ^
+                     |
+   [API REST] -------+
 ```
 
 - **Apresentacao (UI):** telas Swing.
+- **API REST:** endpoints HTTP em `/api/*`, documentados pelo OpenAPI.
 - **Controller:** traduz chamadas da UI em chamadas de servico.
 - **Aplicacao/Service:** regras de negocio.
 - **Dominio:** entidades JPA e regras do modelo.
 - **Persistencia:** Spring Data JPA (Repositories).
+
+Importante: Swing e API usam os mesmos controladores e servicos. Isso evita
+duplicar regra de negocio e garante que uma venda feita pela API debite estoque
+do mesmo jeito que uma venda feita pela tela desktop.
 
 ## 5. Design Patterns utilizados
 
@@ -131,6 +154,8 @@ Detalhes em `docs/documentacao-tecnica.md`.
 - Cadastro, edicao, busca e exclusao de **produtos** com alerta de estoque minimo
 - Registro de **vendas** com multiplos itens, calculo automatico do total e debito em estoque
 - **Relatorios** por produto, por cliente, por periodo e **grafico anual** (linha/barra)
+- **API REST** para clientes, produtos, vendas, relatorios e status da aplicacao
+- **Swagger UI / OpenAPI** para testar e documentar os endpoints localmente
 - Bloqueios de regra de negocio:
   - CPF duplicado
   - Email invalido
