@@ -172,4 +172,8 @@ Detalhes em `docs/documentacao-tecnica.md`.
 
 ## 8. Equipe / Autoria
 
-Projeto academico - substitua este campo pelos nomes da equipe.
+Projeto academico - 
+THÁDIO ROBLEDO QUEIROZ OLIVEIRA
+THIAGO ROBERTO SOARES MARTINS
+TIAGO DAMIÃO DOS SANTOS
+
