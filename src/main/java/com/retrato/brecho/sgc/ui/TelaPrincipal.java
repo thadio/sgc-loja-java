@@ -14,6 +14,8 @@ import java.awt.*;
  */
 public class TelaPrincipal extends JFrame {
 
+    private static final long serialVersionUID = 1L;
+
     private final ConfigurableApplicationContext context;
     private final JDesktopPane desktop = new JDesktopPane();
 

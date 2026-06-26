@@ -14,6 +14,8 @@ import java.awt.*;
  */
 public class TelaLogin extends JFrame {
 
+    private static final long serialVersionUID = 1L;
+
     private final ConfigurableApplicationContext context;
     private final JTextField txtUsername = new JTextField(20);
     private final JPasswordField txtSenha = new JPasswordField(20);

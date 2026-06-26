@@ -28,6 +28,8 @@ import java.util.Map;
  */
 public class TelaRelatorios extends JInternalFrame {
 
+    private static final long serialVersionUID = 1L;
+
     private final ConfigurableApplicationContext context;
     private final JComboBox<TipoRelatorio> comboTipo;
     private final JTextField txtDataInicio = new JTextField(10);
@@ -79,7 +81,7 @@ public class TelaRelatorios extends JInternalFrame {
         p.add(new JLabel("Ate:"));
         p.add(txtDataFim);
         btnGerar.setBackground(UtilInterface.COR_PRIMARIA);
-        btnGerar.setForeground(Color.WHITE);
+        btnGerar.setForeground(UtilInterface.COR_TEXTO);
         p.add(btnGerar);
         btnGerar.addActionListener(e -> gerar());
         return p;

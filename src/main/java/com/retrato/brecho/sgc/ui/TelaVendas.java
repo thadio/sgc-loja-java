@@ -28,6 +28,8 @@ import java.util.List;
  */
 public class TelaVendas extends JInternalFrame {
 
+    private static final long serialVersionUID = 1L;
+
     private final ConfigurableApplicationContext context;
 
     private final JComboBox<ItemSelecionavel<Cliente>> comboClientes = new JComboBox<>();
@@ -129,7 +131,6 @@ public class TelaVendas extends JInternalFrame {
         return p;
     }
 
-    @SuppressWarnings("unchecked")
     private void carregarClientes() {
         try {
             comboClientes.removeAllItems();
@@ -142,7 +143,6 @@ public class TelaVendas extends JInternalFrame {
         }
     }
 
-    @SuppressWarnings("unchecked")
     private void carregarProdutos() {
         try {
             comboProdutos.removeAllItems();
@@ -158,7 +158,7 @@ public class TelaVendas extends JInternalFrame {
     }
 
     private void adicionarItem() {
-        ItemSelecionavel<Produto> wrap = (ItemSelecionavel<Produto>) comboProdutos.getSelectedItem();
+        ItemSelecionavel<Produto> wrap = getProdutoSelecionado();
         if (wrap == null) {
             UtilInterface.mostrarErro(this, "Cadastre produtos antes de registrar uma venda.");
             return;
@@ -218,8 +218,7 @@ public class TelaVendas extends JInternalFrame {
     }
 
     private void finalizarVenda() {
-        @SuppressWarnings("unchecked")
-        ItemSelecionavel<Cliente> wrap = (ItemSelecionavel<Cliente>) comboClientes.getSelectedItem();
+        ItemSelecionavel<Cliente> wrap = getClienteSelecionado();
         if (wrap == null) {
             UtilInterface.mostrarErro(this, "Selecione um cliente.");
             return;
@@ -252,6 +251,16 @@ public class TelaVendas extends JInternalFrame {
         spinnerQuantidade.setValue(1);
         if (comboClientes.getItemCount() > 0) comboClientes.setSelectedIndex(0);
         if (comboProdutos.getItemCount() > 0) comboProdutos.setSelectedIndex(0);
+    }
+
+    private ItemSelecionavel<Cliente> getClienteSelecionado() {
+        int index = comboClientes.getSelectedIndex();
+        return index >= 0 ? comboClientes.getItemAt(index) : null;
+    }
+
+    private ItemSelecionavel<Produto> getProdutoSelecionado() {
+        int index = comboProdutos.getSelectedIndex();
+        return index >= 0 ? comboProdutos.getItemAt(index) : null;
     }
 
     /** Wrapper para o JComboBox exibir um rotulo amigavel mantendo o objeto original. */

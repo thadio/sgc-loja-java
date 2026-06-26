@@ -21,6 +21,8 @@ import java.util.List;
  */
 public class TelaProdutos extends JInternalFrame {
 
+    private static final long serialVersionUID = 1L;
+
     private final ConfigurableApplicationContext context;
     private final DefaultTableModel modelo;
     private final JTable tabela;

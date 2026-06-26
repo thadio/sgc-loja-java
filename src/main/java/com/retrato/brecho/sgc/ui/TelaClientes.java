@@ -20,6 +20,8 @@ import java.util.List;
  */
 public class TelaClientes extends JInternalFrame {
 
+    private static final long serialVersionUID = 1L;
+
     private final ConfigurableApplicationContext context;
     private final JTable tabela;
     private final DefaultTableModel modelo;

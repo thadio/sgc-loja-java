@@ -2,8 +2,6 @@ package com.retrato.brecho.sgc.configuracao;
 
 import com.retrato.brecho.sgc.aplicacao.ServicoUsuario;
 import com.retrato.brecho.sgc.dominio.entidade.Perfil;
-import com.retrato.brecho.sgc.dominio.entidade.Produto;
-import com.retrato.brecho.sgc.dominio.entidade.Usuario;
 import com.retrato.brecho.sgc.dto.ClienteDTO;
 import com.retrato.brecho.sgc.dto.ProdutoDTO;
 import com.retrato.brecho.sgc.aplicacao.ServicoCliente;

@@ -2,6 +2,7 @@ package com.retrato.brecho.sgc.padrao.fabrica;
 
 import com.retrato.brecho.sgc.dto.RelatorioDTO;
 import com.retrato.brecho.sgc.padrao.estrategia.*;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 
@@ -26,9 +27,23 @@ import java.time.LocalDate;
  *  - Torna explicito quais tipos de relatorio sao suportados.
  *  - Evita estruturas if/else ou switch espalhadas pelo codigo.
  */
-public final class FabricaRelatorio {
+@Component
+public class FabricaRelatorio {
 
-    private FabricaRelatorio() {}
+    private final EstrategiaRelatorioPorProduto relatorioPorProduto;
+    private final EstrategiaRelatorioPorCliente relatorioPorCliente;
+    private final EstrategiaRelatorioPorPeriodo relatorioPorPeriodo;
+    private final EstrategiaRelatorioVendasAnuais relatorioVendasAnuais;
+
+    public FabricaRelatorio(EstrategiaRelatorioPorProduto relatorioPorProduto,
+                            EstrategiaRelatorioPorCliente relatorioPorCliente,
+                            EstrategiaRelatorioPorPeriodo relatorioPorPeriodo,
+                            EstrategiaRelatorioVendasAnuais relatorioVendasAnuais) {
+        this.relatorioPorProduto = relatorioPorProduto;
+        this.relatorioPorCliente = relatorioPorCliente;
+        this.relatorioPorPeriodo = relatorioPorPeriodo;
+        this.relatorioVendasAnuais = relatorioVendasAnuais;
+    }
 
     public enum TipoRelatorio {
         POR_PRODUTO,
@@ -40,12 +55,12 @@ public final class FabricaRelatorio {
     /**
      * Retorna a estrategia correspondente ao tipo informado.
      */
-    public static EstrategiaRelatorio criar(TipoRelatorio tipo) {
+    public EstrategiaRelatorio criar(TipoRelatorio tipo) {
         return switch (tipo) {
-            case POR_PRODUTO -> new EstrategiaRelatorioPorProduto();
-            case POR_CLIENTE -> new EstrategiaRelatorioPorCliente();
-            case POR_PERIODO -> new EstrategiaRelatorioPorPeriodo();
-            case VENDAS_ANUAIS -> new EstrategiaRelatorioVendasAnuais();
+            case POR_PRODUTO -> relatorioPorProduto;
+            case POR_CLIENTE -> relatorioPorCliente;
+            case POR_PERIODO -> relatorioPorPeriodo;
+            case VENDAS_ANUAIS -> relatorioVendasAnuais;
         };
     }
 
@@ -53,7 +68,7 @@ public final class FabricaRelatorio {
      * Construtor de conveniencia que ja gera o RelatorioDTO pronto,
      * usado pela camada de UI / Controller.
      */
-    public static RelatorioDTO gerar(TipoRelatorio tipo, LocalDate inicio, LocalDate fim, Long clienteId) {
+    public RelatorioDTO gerar(TipoRelatorio tipo, LocalDate inicio, LocalDate fim, Long clienteId) {
         EstrategiaRelatorio estrategia = criar(tipo);
         return estrategia.gerarRelatorio(inicio, fim, clienteId);
     }

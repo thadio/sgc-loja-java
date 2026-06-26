@@ -27,7 +27,7 @@ public final class UtilInterface {
     public static final Font FONTE_NORMAL    = new Font("SansSerif", Font.PLAIN, 13);
 
     private static final NumberFormat MOEDA = NumberFormat.getCurrencyInstance(
-            new Locale("pt", "BR"));
+            Locale.of("pt", "BR"));
     private static final SimpleDateFormat DATA = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
     public static String formatarMoeda(BigDecimal valor) {
