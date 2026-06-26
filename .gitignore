@@ -1,0 +1,34 @@
+# Compiled output
+/target/
+/build/
+*.class
+*.jar
+*.war
+
+# IDE - Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+bin/
+
+# IDE - IntelliJ
+*.iml
+*.iws
+*.ipr
+.idea/
+
+# IDE - VS Code
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local
+src/main/resources/application-local.properties
